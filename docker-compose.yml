@@ -1,0 +1,20 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: aidbridge-db
+    environment:
+      POSTGRES_USER: aidbridge
+      POSTGRES_PASSWORD: local_dev_password
+      POSTGRES_DB: aidbridge
+    ports:
+      - "5433:5432"
+    volumes:
+      - aidbridge_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aidbridge -d aidbridge"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  aidbridge_data:
