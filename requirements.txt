@@ -9,3 +9,5 @@ httpx
 pytest
 pytest-asyncio
 email-validator
+pypdf
+google-genai
