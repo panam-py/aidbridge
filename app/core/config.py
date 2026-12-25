@@ -9,6 +9,9 @@ class Settings(BaseSettings):
     # gemini_model: str = "gemini-3.8-flash"
     gemini_model: str = "gemini-3.5-flash-lite"
 
+    gemini_embedding_model: str = "gemini-embedding-001"
+    gemini_embedding_dimensions: int = 768
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",

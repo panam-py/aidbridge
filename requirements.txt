@@ -11,3 +11,4 @@ pytest-asyncio
 email-validator
 pypdf
 google-genai
+pgvector

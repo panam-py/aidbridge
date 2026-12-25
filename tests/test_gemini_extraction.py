@@ -1,6 +1,6 @@
 import asyncio
 
-from app.services.applicant_extraction import exract_applicant_info
+from app.services.applicant_extraction import extract_applicant_info
 
 def test_extract_applicant_info():
     document_text = """
@@ -10,7 +10,7 @@ def test_extract_applicant_info():
     Employment Status: Unemployed
     """
 
-    result = asyncio.run(exract_applicant_info(document_text))
+    result = asyncio.run(extract_applicant_info(document_text))
 
     print(result)
 

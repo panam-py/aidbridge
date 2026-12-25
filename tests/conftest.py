@@ -6,11 +6,12 @@ from sqlalchemy.ext.asyncio import (
     create_async_engine,
     async_sessionmaker,
 )
+from sqlalchemy import text
 
 from app.db.base import Base
 from app.db.session import get_db
 from app.main import app
-from app.models import Application
+from app.models import Application, Policy, PolicyChunk
 
 TEST_DATABASE_URL = (
     "postgresql+asyncpg://aidbridge:local_dev_password"
@@ -22,6 +23,7 @@ async def client():
     engine = create_async_engine(TEST_DATABASE_URL)
 
     async with engine.begin() as connection:
+        await connection.execute(text("CREATE EXTENSION IF NOT EXISTS vector"))
         await connection.run_sync(Base.metadata.create_all)
 
     TestSessionLocal = async_sessionmaker(bind=engine, expire_on_commit=False)
@@ -37,6 +39,24 @@ async def client():
         yield test_client
 
     app.dependency_overrides.clear()
+
+    async with engine.begin() as connection:
+        await connection.run_sync(Base.metadata.drop_all)
+
+    await engine.dispose()
+
+@pytest_asyncio.fixture
+async def db_session():
+    engine = create_async_engine(TEST_DATABASE_URL)
+
+    async with engine.begin() as connection:
+        await connection.execute(text("CREATE EXTENSION IF NOT EXISTS vector"))
+        await connection.run_sync(Base.metadata.create_all)
+
+    TestSessionLocal = async_sessionmaker(bind=engine, expire_on_commit=False)
+
+    async with TestSessionLocal() as session:
+        yield session
 
     async with engine.begin() as connection:
         await connection.run_sync(Base.metadata.drop_all)
